@@ -107,8 +107,24 @@ services:
       - order-service
       - product-service
 
+  # ========= PAYMENT DATABASE =========
+  payment-db:
+    image: mysql:8.0
+    container_name: payment-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: payment_db
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin123
+    ports:
+      - "3307:3306"
+    volumes:
+      - payment_data:/var/lib/mysql
+
 # ========= VOLUMES =========
 volumes:
   auth_db_data:
   order_db_data:
   product_db_data:
+  payment_data:
